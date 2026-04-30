@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Detail | Hints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Hints</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="catalog.html">Shop</a>
+      <a href="assistant.html">AI Stylist</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" data-open-search aria-label="Search"><span class="material-symbols-outlined">search</span></button>
+      <a class="icon-button cart-link" href="checkout.html" aria-label="Cart"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-count">0</span></a>
+      <button class="icon-button" data-toggle-theme aria-label="Toggle theme"><span class="material-symbols-outlined">dark_mode</span></button>
+    </div>
+  </header>
+
+  <main class="detail-page" data-product-detail>
+    <nav class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="catalog.html">Shop</a><span>/</span><strong data-detail-crumb>Product</strong></nav>
+    <section class="detail-grid">
+      <div class="gallery">
+        <div class="thumbs" data-thumbs></div>
+        <div class="main-image"><img data-main-image alt=""></div>
+      </div>
+      <div class="product-info">
+        <p class="eyebrow" data-detail-category></p>
+        <h1 data-detail-name></h1>
+        <div class="rating-line"><span class="stars">Top rated</span><span data-detail-rating></span></div>
+        <p class="price" data-detail-price></p>
+        <p class="muted" data-detail-description></p>
+
+        <div class="option-block">
+          <p>Color</p>
+          <div class="swatches">
+            <button class="swatch active" style="--swatch:#151b22" data-color="Graphite" aria-label="Graphite"></button>
+            <button class="swatch" style="--swatch:#d8d1c5" data-color="Bone" aria-label="Bone"></button>
+            <button class="swatch" style="--swatch:#9b2f20" data-color="Canyon" aria-label="Canyon"></button>
+          </div>
+        </div>
+
+        <div class="buy-row">
+          <div class="stepper" data-stepper>
+            <button type="button" data-dec><span class="material-symbols-outlined">remove</span></button>
+            <output data-qty>1</output>
+            <button type="button" data-inc><span class="material-symbols-outlined">add</span></button>
+          </div>
+          <button class="button accent wide" data-detail-add>Add to Cart</button>
+        </div>
+
+        <div class="ai-card">
+          <div><span class="material-symbols-outlined">auto_awesome</span><strong>Hints Recommendation</strong></div>
+          <p>Pair this item with curated accessories selected by style and use case.</p>
+          <div class="addon-row" data-addons></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-tabs" data-tabs>
+      <div class="tab-list">
+        <button class="active" data-tab="description">Description</button>
+        <button data-tab="specs">Technical Specs</button>
+        <button data-tab="reviews">Reviews</button>
+      </div>
+      <article data-panel="description">
+        <h2>Designed for daily premium use</h2>
+        <p data-long-description></p>
+      </article>
+      <article data-panel="specs" hidden>
+        <dl class="spec-list" data-spec-list></dl>
+      </article>
+      <article data-panel="reviews" hidden>
+        <div class="review"><strong>Alex Mercer</strong><span class="stars">5.0 rating</span><p>Build quality feels premium, and the recommendations helped me choose useful accessories.</p></div>
+        <div class="review"><strong>Sarah Jenkins</strong><span class="stars">4.0 rating</span><p>Fast delivery and clear checkout. The product page made comparison simple.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="search-panel" data-search-panel aria-hidden="true">
+    <div class="search-box">
+      <button class="icon-button close" data-close-search aria-label="Close search"><span class="material-symbols-outlined">close</span></button>
+      <label for="globalSearch">Search products</label>
+      <input id="globalSearch" type="search" data-global-search placeholder="Try headphones, watch, home...">
+      <div class="search-results" data-search-results></div>
+    </div>
+  </div>
+
+  <button class="assistant-fab" data-open-assistant aria-label="Open AI assistant"><span class="material-symbols-outlined">smart_toy</span></button>
+  <footer class="site-footer"><div><strong>Hints</strong><p>Premium products, curated intelligently.</p></div><nav><a href="catalog.html">Shop</a><a href="checkout.html">Checkout</a></nav></footer>
+  <script src="app.js"></script>
+</body>
+</html>

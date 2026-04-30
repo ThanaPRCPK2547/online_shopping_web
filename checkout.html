@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Hints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Hints</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Shop</a>
+      <a href="assistant.html">AI Stylist</a>
+      <a class="active" href="checkout.html">Checkout</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" data-open-search aria-label="Search"><span class="material-symbols-outlined">search</span></button>
+      <a class="icon-button cart-link" href="checkout.html" aria-label="Cart"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-count">0</span></a>
+      <button class="icon-button" data-toggle-theme aria-label="Toggle theme"><span class="material-symbols-outlined">dark_mode</span></button>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="checkout-head">
+      <p class="eyebrow"><span class="material-symbols-outlined">shield</span> Secure Checkout</p>
+      <h1>Finalize Your Selection</h1>
+    </div>
+
+    <form class="checkout-grid" data-checkout-form>
+      <div class="checkout-forms">
+        <section class="panel">
+          <h2><span class="material-symbols-outlined">local_shipping</span> Shipping Information</h2>
+          <div class="form-grid">
+            <label class="full">Full Name<input name="name" required placeholder="Alexander Sterling"></label>
+            <label>Email<input name="email" type="email" required placeholder="alex@luxe.ai"></label>
+            <label>Phone<input name="phone" required placeholder="+1 555 000 0000"></label>
+            <label class="full">Street Address<input name="address" required placeholder="123 Luxury Lane, Suite 400"></label>
+            <label>City<input name="city" required placeholder="San Francisco"></label>
+            <label>ZIP<input name="zip" required placeholder="94105"></label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2><span class="material-symbols-outlined">speed</span> Delivery Method</h2>
+          <div class="delivery-options">
+            <label class="choice-card active"><input type="radio" name="delivery" value="0" checked data-delivery> Priority Courier <span>2-3 business days, Free</span></label>
+            <label class="choice-card"><input type="radio" name="delivery" value="35" data-delivery> Next Day Air <span>Guaranteed tomorrow, $35</span></label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2><span class="material-symbols-outlined">payments</span> Payment Details</h2>
+          <div class="payment-tabs" data-payment-tabs>
+            <button type="button" class="active" data-payment="card">Credit Card</button>
+            <button type="button" data-payment="wallet">Digital Wallet</button>
+          </div>
+          <div class="form-grid payment-card" data-card-fields>
+            <label class="full">Cardholder Name<input name="cardName" required placeholder="Alexander Sterling"></label>
+            <label class="full">Card Number<input name="cardNumber" inputmode="numeric" required placeholder="4242 4242 4242 4242"></label>
+            <label>Expiration<input name="expiry" required placeholder="MM / YY"></label>
+            <label>CVV<input name="cvv" inputmode="numeric" required placeholder="123"></label>
+          </div>
+          <div class="wallet-note" data-wallet-note hidden>
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            Digital wallet selected. You will confirm the payment after placing the order.
+          </div>
+        </section>
+      </div>
+
+      <aside class="order-summary">
+        <section class="summary-card">
+          <h2>Order Summary</h2>
+          <div class="summary-items" data-summary-items></div>
+          <div class="promo-row">
+            <input type="text" data-promo-code placeholder="Promo code">
+            <button type="button" class="button small" data-apply-promo>Apply</button>
+          </div>
+          <div class="totals" data-totals></div>
+          <button class="button accent wide" type="submit">Place Order</button>
+          <p class="secure-note"><span class="material-symbols-outlined">lock</span> Encrypted secure transaction</p>
+        </section>
+
+        <section class="ai-card">
+          <div><span class="material-symbols-outlined">smart_toy</span><strong>AI Concierge Advice</strong></div>
+          <p>Add Diamond Care warranty for selected premium items.</p>
+          <button type="button" class="button small" data-add-care>Add Care $24.99</button>
+        </section>
+      </aside>
+    </form>
+  </main>
+
+  <dialog class="order-dialog" data-order-dialog>
+    <div class="success-mark"><span class="material-symbols-outlined">check</span></div>
+    <h2>Order placed</h2>
+    <p>Your Hints order has been validated and recorded locally for this demo.</p>
+    <a class="button primary" href="catalog.html">Continue Shopping</a>
+  </dialog>
+
+  <div class="search-panel" data-search-panel aria-hidden="true">
+    <div class="search-box">
+      <button class="icon-button close" data-close-search aria-label="Close search"><span class="material-symbols-outlined">close</span></button>
+      <label for="globalSearch">Search products</label>
+      <input id="globalSearch" type="search" data-global-search placeholder="Try headphones, watch, home...">
+      <div class="search-results" data-search-results></div>
+    </div>
+  </div>
+
+  <footer class="site-footer"><div><strong>Hints</strong><p>Checkout flow with live totals.</p></div><nav><a href="index.html">Home</a><a href="catalog.html">Shop</a></nav></footer>
+  <script src="app.js"></script>
+</body>
+</html>

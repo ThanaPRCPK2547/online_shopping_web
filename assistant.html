@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Stylist | Hints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Hints</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Shop</a>
+      <a class="active" href="assistant.html">AI Stylist</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" data-open-search aria-label="Search"><span class="material-symbols-outlined">search</span></button>
+      <a class="icon-button cart-link" href="checkout.html" aria-label="Cart"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-count">0</span></a>
+      <button class="icon-button" data-toggle-theme aria-label="Toggle theme"><span class="material-symbols-outlined">dark_mode</span></button>
+    </div>
+  </header>
+
+  <main class="assistant-page">
+    <aside class="chat-sidebar">
+      <button class="button primary" data-new-chat><span class="material-symbols-outlined">add</span> New Curation</button>
+      <div class="conversation-list">
+        <p class="eyebrow">Recent</p>
+        <button data-prompt="minimalist home decor under 350">Minimalist Home Decor <span>3 items curated</span></button>
+        <button data-prompt="premium audio for travel">Premium Travel Audio <span>Noise-canceling picks</span></button>
+        <button data-prompt="gift ideas for anniversary">Anniversary Gifts <span>Elegant accessories</span></button>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        <div class="bot-avatar"><span class="material-symbols-outlined">smart_toy</span></div>
+        <div>
+          <h1>Hints Assistant</h1>
+          <p><span></span>Online and curating</p>
+        </div>
+      </div>
+
+      <div class="messages" data-messages>
+        <div class="message user">I'm looking for high-end minimalist home decor with natural materials.</div>
+        <div class="message bot">I found pieces with soft textures, neutral finishes, and useful everyday presence. You can add recommendations directly to cart below.</div>
+        <div class="chat-products" data-chat-products></div>
+      </div>
+
+      <div class="quick-prompts">
+        <button data-prompt="show more like this"><span class="material-symbols-outlined">visibility</span> Show more like this</button>
+        <button data-prompt="what is available under 300"><span class="material-symbols-outlined">payments</span> Under $300</button>
+        <button data-prompt="what is in stock for travel"><span class="material-symbols-outlined">inventory_2</span> Travel picks</button>
+      </div>
+
+      <form class="chat-input" data-chat-form>
+        <textarea rows="1" placeholder="Describe what you're looking for..." data-chat-input></textarea>
+        <button type="submit" class="icon-button send" aria-label="Send"><span class="material-symbols-outlined">send</span></button>
+      </form>
+    </section>
+  </main>
+
+  <div class="search-panel" data-search-panel aria-hidden="true">
+    <div class="search-box">
+      <button class="icon-button close" data-close-search aria-label="Close search"><span class="material-symbols-outlined">close</span></button>
+      <label for="globalSearch">Search products</label>
+      <input id="globalSearch" type="search" data-global-search placeholder="Try headphones, watch, home...">
+      <div class="search-results" data-search-results></div>
+    </div>
+  </div>
+
+  <footer class="site-footer"><div><strong>Hints</strong><p>Conversational shopping assistant.</p></div><nav><a href="catalog.html">Shop</a><a href="checkout.html">Checkout</a></nav></footer>
+  <script src="app.js"></script>
+</body>
+</html>

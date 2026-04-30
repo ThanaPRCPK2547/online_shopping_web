@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Hints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Hints</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="catalog.html">Shop</a>
+      <a href="assistant.html">AI Stylist</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" data-open-search aria-label="Search"><span class="material-symbols-outlined">search</span></button>
+      <a class="icon-button cart-link" href="checkout.html" aria-label="Cart"><span class="material-symbols-outlined">shopping_cart</span><span class="cart-count">0</span></a>
+      <button class="icon-button" data-toggle-theme aria-label="Toggle theme"><span class="material-symbols-outlined">dark_mode</span></button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="filters">
+      <div class="sticky-panel">
+        <div class="mobile-filter-head">
+          <h1>Filters</h1>
+          <button class="button small" data-clear-filters>Clear</button>
+        </div>
+        <label class="field-label" for="catalogSearch">Search</label>
+        <input id="catalogSearch" class="input" type="search" data-catalog-search placeholder="Search products">
+
+        <div class="filter-block">
+          <p>Category</p>
+          <label><input type="checkbox" value="Gaming" data-category-filter> Gaming</label>
+          <label><input type="checkbox" value="Electronics" data-category-filter> Electronics</label>
+          <label><input type="checkbox" value="Appliances" data-category-filter> Appliances</label>
+        </div>
+
+        <div class="filter-block">
+          <p>Max Price</p>
+          <input type="range" min="100" max="2500" value="2500" step="100" data-price-filter>
+          <div class="range-row"><span>$100</span><strong data-price-label>$2,500</strong></div>
+        </div>
+
+        <div class="filter-block">
+          <p>Rating</p>
+          <label><input type="radio" name="rating" value="0" data-rating-filter checked> Any rating</label>
+          <label><input type="radio" name="rating" value="4.8" data-rating-filter> 4.8 and up</label>
+          <label><input type="radio" name="rating" value="4.9" data-rating-filter> 4.9 and up</label>
+        </div>
+      </div>
+    </aside>
+
+    <section class="catalog-content">
+      <div class="section-heading align-end">
+        <div>
+          <p class="eyebrow">Shop</p>
+          <h1>Curated Essentials</h1>
+          <p class="muted"><span data-result-count>0</span> items matched for your lifestyle.</p>
+        </div>
+        <div class="sort-row">
+          <label for="sortProducts">Sort by</label>
+          <select id="sortProducts" data-sort-products>
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" data-product-grid></div>
+      <p class="empty-state" data-empty-state hidden>No products match the current filters.</p>
+    </section>
+  </main>
+
+  <dialog class="quick-view" data-quick-view>
+    <button class="icon-button close" data-close-quick-view aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+    <div data-quick-view-content></div>
+  </dialog>
+
+  <div class="search-panel" data-search-panel aria-hidden="true">
+    <div class="search-box">
+      <button class="icon-button close" data-close-search aria-label="Close search"><span class="material-symbols-outlined">close</span></button>
+      <label for="globalSearch">Search products</label>
+      <input id="globalSearch" type="search" data-global-search placeholder="Try PS5, Xbox, air fryer...">
+      <div class="search-results" data-search-results></div>
+    </div>
+  </div>
+
+  <button class="assistant-fab" data-open-assistant aria-label="Open AI assistant"><span class="material-symbols-outlined">smart_toy</span></button>
+  <footer class="site-footer">
+    <div><strong>Hints</strong><p>Effortless discovery and secure checkout.</p></div>
+    <nav><a href="index.html">Home</a><a href="assistant.html">AI Stylist</a><a href="checkout.html">Checkout</a></nav>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
